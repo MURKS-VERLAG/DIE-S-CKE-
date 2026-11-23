@@ -21,3 +21,7 @@ Das Testbild wurde aus dem Original abgeleitet: Weißflächen wurden transparent
 
 ## Version 0.2 – Grobe Collage
 Acht bewusst grobe Polygonflächen inklusive weißer Cremefläche und überragendem Kakaodreieck. Neue lokale Speicherversion `murks-gallery-v2`, damit die neue Gestaltung beim ersten Aufruf sichtbar ist. Bei späteren Änderungen wird lokal gespeichert.
+
+
+## Version 0.3 – Fehlerbehebung
+Neue Speicherkennung murks-gallery-v3: alte lokale Formen werden nicht mehr geladen. Im Editor lassen sich die Standardformen mit 'Standardformen laden' wiederherstellen. CSS/JS mit Cache-Version 3. Bitte alle Dateien inklusive gallery.json ersetzen.
