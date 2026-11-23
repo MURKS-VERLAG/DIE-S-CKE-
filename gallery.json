@@ -1,11 +1,57 @@
 [
-  {"id":"tiramisu","title":"Tiramisu – Don Cannelloni & Spaghetti","image":"assets/tiramisu-ink.png","shapes":[
-    {"name":"Kakao auf Tiramisu","color":"#765038","opacity":0.66,"points":"454,125 481,100 532,80 585,48 648,33 725,40 799,47 868,54 883,91 878,177 880,288 835,315 793,336 766,362 724,378 700,335 697,207 661,188 587,191 527,189 464,176"},
-    {"name":"Nadelstreifenanzug","color":"#777777","opacity":0.46,"points":"443,338 477,381 502,423 558,453 615,444 684,400 746,367 806,329 853,337 910,391 939,471 926,581 888,594 854,562 839,628 820,681 780,703 806,762 785,799 685,789 648,708 596,683 587,745 561,779 472,771 461,729 480,677 414,647 399,610 428,515 414,455"},
-    {"name":"Geigenkoffer","color":"#181818","opacity":0.67,"points":"943,273 975,252 1019,250 1070,268 1100,313 1093,381 1068,433 1084,491 1090,555 1068,650 1076,721 1051,786 1018,815 966,828 902,817 839,797 779,780 781,713 811,647 841,610 865,569 919,562 929,473 918,384"},
-    {"name":"Tommygun","color":"#181818","opacity":0.72,"points":"111,59 140,58 192,107 239,145 300,191 348,219 414,264 442,294 424,344 383,368 367,403 337,421 277,409 252,382 255,339 231,310 209,268 218,233 184,188 142,137 109,104"},
-    {"name":"Steckbrief Don Cannelloni","color":"#B6312C","opacity":0.54,"points":"250,797 603,852 491,1218 5,1134"},
-    {"name":"Steckbrief Spaghetti","color":"#B6312C","opacity":0.54,"points":"620,861 1000,834 1247,1186 706,1247"},
-    {"name":"Sonnenbrillen-Streifen","color":"#101010","opacity":0.68,"points":"449,238 699,253 706,306 451,295"}
-  ]}
+  {
+    "id": "tiramisu",
+    "title": "Tiramisu – Don Cannelloni & Spaghetti",
+    "image": "assets/tiramisu-ink.png",
+    "shapes": [
+      {
+        "name": "Tiramisu-Creme – grober weißer Papierfetzen",
+        "color": "#fff9ec",
+        "opacity": 0.94,
+        "points": "397,103 791,-13 961,68 913,394 692,432 432,285"
+      },
+      {
+        "name": "Kakao auf Tiramisu",
+        "color": "#765038",
+        "opacity": 0.72,
+        "points": "414,142 825,-18 945,89 733,375 471,320"
+      },
+      {
+        "name": "Nadelstreifenanzug",
+        "color": "#777777",
+        "opacity": 0.48,
+        "points": "385,391 835,301 991,528 823,858 597,745 406,701"
+      },
+      {
+        "name": "Geigenkoffer",
+        "color": "#181818",
+        "opacity": 0.77,
+        "points": "959,222 1148,305 1102,635 1036,860 754,804 819,561"
+      },
+      {
+        "name": "Tommygun",
+        "color": "#181818",
+        "opacity": 0.78,
+        "points": "83,41 462,264 389,450 226,348"
+      },
+      {
+        "name": "Steckbrief Don Cannelloni",
+        "color": "#B6312C",
+        "opacity": 0.6,
+        "points": "224,765 635,825 520,1259 -28,1142"
+      },
+      {
+        "name": "Steckbrief Spaghetti",
+        "color": "#B6312C",
+        "opacity": 0.6,
+        "points": "597,847 1015,808 1282,1201 689,1274"
+      },
+      {
+        "name": "Sonnenbrillen-Streifen",
+        "color": "#101010",
+        "opacity": 0.8,
+        "points": "425,226 729,247 712,321 433,299"
+      }
+    ]
+  }
 ]

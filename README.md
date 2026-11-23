@@ -17,3 +17,7 @@ Die Beispielbilder stehen im GitHub-Repository in `assets/`, die Metadaten in `g
 
 ## Bildvorbereitung
 Das Testbild wurde aus dem Original abgeleitet: Weißflächen wurden transparent gemacht, die schwarzen Outlines blieben erhalten. Die ursprüngliche Datei wird nicht überschrieben. Farbflächen sind bewusst grob und können über Konturen hinausgehen.
+
+
+## Version 0.2 – Grobe Collage
+Acht bewusst grobe Polygonflächen inklusive weißer Cremefläche und überragendem Kakaodreieck. Neue lokale Speicherversion `murks-gallery-v2`, damit die neue Gestaltung beim ersten Aufruf sichtbar ist. Bei späteren Änderungen wird lokal gespeichert.
