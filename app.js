@@ -1,6 +1,6 @@
 const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
 let items=[],defaults=[],index=0,selected=0,drawing=false,points=[],drag=null;
-const KEY='murks-gallery-v4';
+const KEY='murks-gallery-v5';
 const shape=(name,color,opacity,pts)=>({name,color,opacity,points:pts.map(([x,y])=>`${Math.round(x*1254/1536)},${Math.round(y*836/1024+209)}`).join(' ')});
 const cheese={id:'extra-gwuerz',title:'Extra Gwürz – KÄS',image:'assets/kaes-ink.png',shapes:[
  shape('Sprechblase Weiß','#ffffff',.82,[[55,90],[180,0],[615,0],[710,95],[660,255],[490,410],[95,380]]),
@@ -19,8 +19,36 @@ const cheese={id:'extra-gwuerz',title:'Extra Gwürz – KÄS',image:'assets/kaes
  shape('Schüssel rechts Weiß','#ffffff',.8,[[1260,650],[1500,635],[1535,825],[1320,880]]),
  shape('Schüssel rechts unten Weiß','#ffffff',.8,[[970,800],[1265,770],[1340,960],[1100,1020],[950,950]])
 ]};
+// Coordinates for the third image are in its original 1448 × 1086 pixel space.
+const thirdShape=(name,color,opacity,pts)=>({name,color,opacity,points:pts.map(([x,y])=>`${Math.round(x*1254/1448)},${Math.round(y*1254/1448+157)}`).join(' ')});
+const cameraPage={id:'softsack-kamera',title:'Softsack – Kamera',image:'assets/softsack-ink.png',shapes:[
+ thirdShape('Figur links Hellblau','#8dc7e7',.75,[[80,375],[125,300],[230,245],[340,255],[400,355],[365,555],[310,750],[315,915],[235,1010],[70,990],[35,810],[40,570]]),
+ thirdShape('Figur rechts Dunkelblau','#315a94',.78,[[925,340],[1060,300],[1185,380],[1325,490],[1390,655],[1320,865],[1260,1005],[970,1030],[850,915],[820,700],[850,480]]),
+ thirdShape('Hut links Dunkelbraun','#65432c',.82,[[95,205],[185,105],[295,100],[370,165],[475,265],[365,340],[125,335],[65,275]]),
+ thirdShape('Hut rechts Dunkelbraun','#65432c',.82,[[905,235],[1005,140],[1135,140],[1225,220],[1340,275],[1285,360],[995,345],[900,310]]),
+ thirdShape('Kamera oben Schwarz','#191919',.9,[[655,30],[775,30],[900,55],[935,195],[905,250],[635,255],[630,90]]),
+ thirdShape('Kamera unten Dunkelbraun','#65432c',.83,[[615,230],[900,235],[885,355],[835,440],[830,565],[790,565],[760,425],[700,390],[680,560],[635,560],[655,375]]),
+ thirdShape('Getränk Rot','#d94d3e',.82,[[1050,615],[1235,600],[1260,885],[1080,905]]),
+ thirdShape('Getränk Schriftzug Gelb','#e9b934',.82,[[1060,745],[1230,710],[1240,825],[1075,855]])
+]};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){console.warn('Speicher voll',e)}}
-async function init(){let initial=[];try{const r=await fetch('gallery.json?v=4');if(r.ok)initial=await r.json()}catch(e){console.warn(e)}defaults=[...initial.filter(x=>x.id!==cheese.id),cheese];let stored=[];try{stored=JSON.parse(localStorage.getItem(KEY))||JSON.parse(localStorage.getItem('murks-gallery-v3'))||[]}catch{};items=defaults.map(x=>stored.find(s=>s.id===x.id)||structuredClone(x));for(const s of stored)if(!items.some(x=>x.id===s.id))items.push(s);index=0;save();render()}
+async function init(){
+ let initial=[];
+ try{const r=await fetch('gallery.json?v=5',{cache:'no-store'});if(r.ok)initial=await r.json()}catch(e){console.warn(e)}
+ defaults=[...initial.filter(x=>x.id!==cheese.id&&x.id!==cameraPage.id),cheese,cameraPage];
+ // Read prior versions without resetting edited or newly added polygons.
+ let stored=[];
+ for(const key of [KEY,'murks-gallery-v4','murks-gallery-v3','murks-gallery-v2']){
+  try{const candidate=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(candidate)&&candidate.length){stored=candidate;break}}catch(e){console.warn('Could not read',key,e)}
+ }
+ items=defaults.map(x=>{
+  const previous=stored.find(s=>s.id===x.id);
+  if(!previous)return structuredClone(x);
+  return {...structuredClone(x),...previous,image:x.image,shapes:Array.isArray(previous.shapes)?previous.shapes:structuredClone(x.shapes)};
+ });
+ for(const old of stored)if(!items.some(x=>x.id===old.id))items.push(old);
+ index=0;save();render();
+}
 const item=()=>items[index];
 function xy(e){const svg=$('art'),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y]}
 function pairs(s){return s.split(/\s+/).map(p=>p.split(',').map(Number))}
