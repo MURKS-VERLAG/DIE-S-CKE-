@@ -35,7 +35,7 @@ const newPages=[{"id": "spaghetti", "title": "Spaghetti", "image": "assets/spagh
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){console.warn('Speicher voll',e)}}
 async function init(){
  let initial=[];
- try{const r=await fetch('gallery.json?v=5',{cache:'no-store'});if(r.ok)initial=await r.json()}catch(e){console.warn(e)}
+ try{const r=await fetch('gallery.json?v=61',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))initial=data}}catch(e){console.warn(e)}
  defaults=[...initial.filter(x=>![cheese.id,cameraPage.id,...newPages.map(p=>p.id)].includes(x.id)),cheese,cameraPage,...newPages];
  // Read prior versions without resetting edited or newly added polygons.
  let stored=[];
@@ -48,7 +48,7 @@ async function init(){
   return {...structuredClone(x),...previous,image:x.image,shapes:Array.isArray(previous.shapes)?previous.shapes:structuredClone(x.shapes)};
  });
  for(const old of stored)if(!items.some(x=>x.id===old.id))items.push(old);
- index=0;save();render();
+ index=0;save();render();console.info('MURKS v0.6.1',items.map(x=>x.title));
 }
 const item=()=>items[index];
 function xy(e){const svg=$('art'),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y]}
